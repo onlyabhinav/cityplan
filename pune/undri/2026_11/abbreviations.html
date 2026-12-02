@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PMC DP – Merged Villages | Abbreviations</title>
+<meta name="description" content="Searchable abbreviation reference for the Pune Municipal Corporation Development Plan for merged villages.">
+<style>
+  :root{
+    --bg:#f6f7f9; --card:#fff; --text:#1d2430; --muted:#5f6b7a; --border:#e2e6eb;
+    --accent:#1f6feb; --accent-soft:#e8f0fe; --hl:#fff3b0;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#0f1318; --card:#171c23; --text:#e6e9ee; --muted:#97a3b3; --border:#2a313b;
+           --accent:#5b9cff; --accent-soft:#1c2a40; --hl:#5a4b00; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.4}
+  header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--border);padding:14px 16px 10px}
+  .wrap{max-width:1100px;margin:0 auto}
+  h1{font-size:1.15rem;margin:0 0 2px}
+  .sub{color:var(--muted);font-size:.85rem;margin:0 0 10px}
+  .searchrow{display:flex;gap:8px}
+  #q{flex:1;font-size:1rem;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text)}
+  #q:focus{outline:2px solid var(--accent);border-color:transparent}
+  #mode{padding:0 10px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text)}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .chip{border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:999px;padding:4px 10px;font-size:.8rem;cursor:pointer}
+  .chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  .meta{display:flex;justify-content:space-between;color:var(--muted);font-size:.8rem;margin-top:8px}
+  main{padding:14px 16px 40px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px}
+  .item{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:9px 11px;cursor:pointer;transition:border-color .1s}
+  .item:hover{border-color:var(--accent)}
+  .code{flex:0 0 auto;min-width:64px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-weight:700;font-size:.95rem;color:var(--accent);background:var(--accent-soft);border-radius:6px;padding:3px 7px;text-align:center}
+  .full{font-size:.92rem}
+  .cat{display:block;color:var(--muted);font-size:.72rem;margin-top:2px}
+  mark{background:var(--hl);color:inherit;border-radius:2px}
+  .empty{color:var(--muted);text-align:center;padding:40px 0;display:none}
+  .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:7px 14px;border-radius:6px;font-size:.85rem;opacity:0;transition:opacity .2s;pointer-events:none}
+  .toast.show{opacity:1}
+  footer{color:var(--muted);font-size:.75rem;text-align:center;padding:0 16px 24px}
+  kbd{border:1px solid var(--border);border-radius:4px;padding:0 4px;font-size:.75rem}
+  @media print{
+    header{position:static}.searchrow,.chips,.toast,footer{display:none}
+    body{background:#fff;color:#000}.item{break-inside:avoid;border-color:#ccc}
+    .grid{grid-template-columns:repeat(2,1fr)}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>PMC Development Plan – Merged Villages</h1>
+    <p class="sub">Abbreviations &amp; Full Forms · quick reference for sector-wise plans</p>
+    <div class="searchrow">
+      <input id="q" type="search" placeholder="Search code or meaning…  e.g. PH, garden, school" autocomplete="off" autofocus>
+      <select id="mode" title="Sort order">
+        <option value="code">Sort: Code</option>
+        <option value="full">Sort: Full form</option>
+      </select>
+    </div>
+    <div class="chips" id="chips"></div>
+    <div class="meta"><span id="count"></span><span>Press <kbd>/</kbd> to search · click a card to copy</span></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty">No matching abbreviation.</div>
+</main>
+<footer>Source: Abbreviations and Full Forms legend, PMC Development Plan for merged villages. Unofficial reference copy.</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+const DATA = [
+  ["APMC","Agriculture Produce Market Committee","Commercial"],
+  ["AS","Amenity Space","Planning"],
+  ["AS-AB","Amenity Space - Amenity Building","Planning"],
+  ["AW","Anganwadi","Education"],
+  ["BB","Bus Bay","Transport"],
+  ["BD","Bus Depot","Transport"],
+  ["BG","Burial Ground","Religious & Cultural"],
+  ["BGA","Burial Ground For Animals","Religious & Cultural"],
+  ["BV","Budha Vihar","Religious & Cultural"],
+  ["C","Church","Religious & Cultural"],
+  ["CB","Club","Recreation & Open Space"],
+  ["CCZM","Color-Coded Zoning Map","Planning"],
+  ["CG","Crematorium / Cremation Ground","Religious & Cultural"],
+  ["CH","Chemical","Industrial"],
+  ["CL","Clinic","Health"],
+  ["CPG","Children Play Ground","Recreation & Open Space"],
+  ["CT","Community Toilet","Utilities"],
+  ["CT H","Cultural Hall","Religious & Cultural"],
+  ["D","Dispensary","Health"],
+  ["D&MH","Dispensary & Maternity Home","Health"],
+  ["DP","Development Plan","Planning"],
+  ["EC","Educational Complex","Education"],
+  ["ELU","Existing Land Use","Planning"],
+  ["ESR","Elevated Storage Reservoir","Utilities"],
+  ["EX C","Exhibition Centre","Commercial"],
+  ["FB&DM","Fire Brigade & Disaster Management","Civic & Safety"],
+  ["G","Garden","Recreation & Open Space"],
+  ["GPP","Garbage Processing Plant","Utilities"],
+  ["H","Hospital","Health"],
+  ["H (G)","Govt. Hospital","Health"],
+  ["HFD","Housing for Dishoused","Housing"],
+  ["HPCL","Hindustan Petroleum Corporation Limited","Organisations"],
+  ["HS","Secondary School","Education"],
+  ["HT","Hostel / Hotel","Housing"],
+  ["HT-HS","Hill Top - Hill Slope","Zoning"],
+  ["ITI","Industrial Training Institute","Education"],
+  ["ITP","Township","Zoning"],
+  ["LIB","Library","Civic & Safety"],
+  ["LIB&TH","Library & Town Hall","Civic & Safety"],
+  ["M","Market","Commercial"],
+  ["MDR","Major District Highway","Transport"],
+  ["MH","Maternity Home","Health"],
+  ["MM","Multipurpose Market","Commercial"],
+  ["MO","Municipal Office","Civic & Safety"],
+  ["MOS","Mosque","Religious & Cultural"],
+  ["MP","Municipal Purpose","Civic & Safety"],
+  ["MPG","Multipurpose Ground","Recreation & Open Space"],
+  ["MSEB","Maharashtra State Electricity Board","Organisations"],
+  ["MSEDCL","Maharashtra State Electricity Distribution Co. Ltd.","Organisations"],
+  ["MUH","Municipal Housing","Housing"],
+  ["NDA","National Defense Academy","Organisations"],
+  ["NDZ","No Development Zone","Zoning"],
+  ["NG","Nala Garden","Recreation & Open Space"],
+  ["NH","National Highway / Nursing Home","Transport"],
+  ["OHT","Over Head Tank","Utilities"],
+  ["OM","Open Market","Commercial"],
+  ["OS","Open Space","Recreation & Open Space"],
+  ["P","Parking","Transport"],
+  ["PC","Police Chowky / Chowky","Civic & Safety"],
+  ["PCC","Public Convenience Center","Utilities"],
+  ["PG","Play Ground","Recreation & Open Space"],
+  ["PH","Private Hospital / Public Housing / Public Housing Scheme","Housing"],
+  ["PHC","Primary Health Centre Governed By Govt.","Health"],
+  ["PK","Park","Recreation & Open Space"],
+  ["PLU","Proposed Land Use","Planning"],
+  ["PMC","Pune Municipal Corporation","Organisations"],
+  ["PMRDA","Pune Metropolitan Regional Development Authority","Organisations"],
+  ["PO","Post Office","Civic & Safety"],
+  ["PP","Petrol Pump","Commercial"],
+  ["PS","Primary School","Education"],
+  ["PS&HS","Primary School & High School","Education"],
+  ["PSTN","Police Station","Civic & Safety"],
+  ["PT","Public Toilet","Utilities"],
+  ["RR","Ring Road","Transport"],
+  ["S I","Slum Improvement","Housing"],
+  ["SC","Shopping Centre","Commercial"],
+  ["SEZ","Special Economic Zone","Zoning"],
+  ["SG(O)","Office","Civic & Safety"],
+  ["SH","State Highway","Transport"],
+  ["SJM","Samaj Mandir","Religious & Cultural"],
+  ["SP G","Sponge Garden","Recreation & Open Space"],
+  ["SPC","Sports Centre / Sports Complex","Recreation & Open Space"],
+  ["SPS","Sewage Pumping Station","Utilities"],
+  ["STP","Sewage Treatment Plant","Utilities"],
+  ["SW","Sewerage Work","Utilities"],
+  ["T","Temple","Religious & Cultural"],
+  ["TDR","Transferable Development Rights","Planning"],
+  ["TI","Traffic Island","Transport"],
+  ["TT","Truck Terminals","Transport"],
+  ["UF","Urban Forest","Recreation & Open Space"],
+  ["UHC","Urban Health Centre","Health"],
+  ["URS","Urban Renewal Scheme","Housing"],
+  ["US","Urban Spaces","Recreation & Open Space"],
+  ["VH","Veterinary Hospital","Health"],
+  ["VI","Vocational Institute","Education"],
+  ["W","Well / Wholesale","Commercial"],
+  ["WRD","Water Resource Department","Organisations"],
+  ["WT","Water Tank","Utilities"],
+  ["WTP","Water Treatment Plant","Utilities"],
+  ["WW","Water Works","Utilities"],
+  ["WWH","Working Women Hostel","Housing"],
+  ["LDRZ","Low Density Residential Zone","Zoning"]
+].map(([code,full,cat])=>({code,full,cat,key:code.toLowerCase().replace(/\s+/g,"")}));
+
+const $ = id => document.getElementById(id);
+const q=$("q"), grid=$("grid"), chips=$("chips"), countEl=$("count"), emptyEl=$("empty"), modeEl=$("mode");
+const cats = ["All", ...[...new Set(DATA.map(d=>d.cat))].sort()];
+let activeCat = "All";
+
+chips.innerHTML = cats.map(c=>`<button class="chip${c==="All"?" on":""}" data-c="${c}">${c}</button>`).join("");
+chips.addEventListener("click", e=>{
+  const b=e.target.closest(".chip"); if(!b) return;
+  activeCat=b.dataset.c;
+  chips.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x===b));
+  render();
+});
+
+const esc = s => s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+function hl(text, term){
+  if(!term) return esc(text);
+  return esc(text).replace(new RegExp("("+reEsc(esc(term))+")","ig"),"<mark>$1</mark>");
+}
+
+function render(){
+  const term=q.value.trim();
+  const t=term.toLowerCase(), tk=t.replace(/\s+/g,"");
+  let rows=DATA.filter(d=>activeCat==="All"||d.cat===activeCat);
+  if(t){
+    rows=rows.filter(d=>d.key.includes(tk)||d.full.toLowerCase().includes(t))
+      .map(d=>({d,score: d.key===tk?0 : d.key.startsWith(tk)?1 : d.key.includes(tk)?2 : 3}))
+      .sort((a,b)=>a.score-b.score||cmp(a.d,b.d)).map(x=>x.d);
+  } else rows=[...rows].sort(cmp);
+
+  grid.innerHTML=rows.map(d=>`
+    <div class="item" data-copy="${esc(d.code)} – ${esc(d.full)}" title="Click to copy">
+      <span class="code">${hl(d.code,term)}</span>
+      <span class="full">${hl(d.full,term)}<span class="cat">${esc(d.cat)}</span></span>
+    </div>`).join("");
+  countEl.textContent=`${rows.length} of ${DATA.length} abbreviations`;
+  emptyEl.style.display=rows.length?"none":"block";
+}
+const cmp=(a,b)=>modeEl.value==="full"?a.full.localeCompare(b.full):a.code.localeCompare(b.code);
+
+grid.addEventListener("click",e=>{
+  const it=e.target.closest(".item"); if(!it) return;
+  const txt=it.dataset.copy;
+  (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast("Copied: "+txt),()=>toast(txt));
+});
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),1400);}
+
+q.addEventListener("input",render);
+modeEl.addEventListener("change",render);
+document.addEventListener("keydown",e=>{
+  if(e.key==="/"&&document.activeElement!==q){e.preventDefault();q.focus();q.select();}
+  if(e.key==="Escape"){q.value="";render();}
+});
+const p=new URLSearchParams(location.search).get("q"); if(p) q.value=p;
+render();
+</script>
+</body>
+</html>

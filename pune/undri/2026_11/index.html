@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Undri – Planning Sector 4 (Sheets 13 + 14) · PMC Draft DP Viewer</title>
+<meta name="description" content="Interactive combined view of PMC Draft Development Plan sheets 13 and 14 (Undri, Planning Sector 4) with searchable reservations, modifications and survey numbers.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23f5e663'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23d9472b' stroke-width='3'/%3E%3Cpath d='M7 16h18' stroke='%23d9472b' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="lib/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <aside id="side">
+    <div class="brand">
+      <div class="t1">PMC Draft DP · Extended Limit 9 Villages</div>
+      <div class="t2">Undri – Planning Sector 4</div>
+      <div class="t3">Sheets 13 + 14 combined · Sec. 28(4) published plan</div>
+    </div>
+
+    <div class="views">
+      <button data-view="plan" class="on">Plan (13 + 14)</button>
+      <button data-view="index">Index sheet</button>
+    </div>
+
+    <div class="tabs">
+      <button data-tab="search" class="on">Search</button>
+      <button data-tab="mods">Modifications</button>
+      <button data-tab="info">Sheet info</button>
+    </div>
+
+    <section id="tab-search" class="tab on">
+      <input id="q" type="search" placeholder="4/12 · M4/19 · S.No 22 · PS · garden" autocomplete="off">
+      <div class="filters">
+        <label>Type
+          <select id="fType">
+            <option value="all">All</option>
+            <option value="res">Reservations</option>
+            <option value="mod">Modifications</option>
+            <option value="sn">Survey nos.</option>
+          </select>
+        </label>
+        <label>Use
+          <select id="fCode"><option value="">All uses</option></select>
+        </label>
+        <label>Status
+          <select id="fStatus">
+            <option value="">Any</option>
+            <option value="active">Proposed</option>
+            <option value="modified">Modified</option>
+            <option value="new">New (M4)</option>
+            <option value="deleted">Deleted / shifted</option>
+          </select>
+        </label>
+      </div>
+      <div class="meta"><span id="count"></span><button id="showAll" class="link">Show matches on map</button></div>
+      <ul id="results"></ul>
+    </section>
+
+    <section id="tab-mods" class="tab">
+      <p class="hint">Schedule of Modifications u/s 28(4) shown on sheets 13 &amp; 14. Click "Locate" to jump to the marker(s).</p>
+      <div id="modList"></div>
+    </section>
+
+    <section id="tab-info" class="tab">
+      <div class="info-links">
+        <button class="panel-btn" data-img="panels/legend.jpg">Legend</button>
+        <button class="panel-btn" data-img="panels/notes.jpg">Notes 1–10</button>
+        <button class="panel-btn" data-img="panels/general-notes.jpg">M General (11–14)</button>
+        <button class="panel-btn" data-img="panels/title-block.jpg">Title block</button>
+        <a class="panel-btn" href="abbreviations.html" target="_blank" rel="noopener">Abbreviations ↗</a>
+      </div>
+      <h4>Source PDFs (PMC)</h4>
+      <ul class="src" id="srcList"></ul>
+      <h4>How this view was made</h4>
+      <p>Sheets 13 and 14 are scanned images at 1:4000. They were straightened (≈0.5° each) and joined along the dashed match line just south of the Gaothan. The join error is about 1 px (≈0.3 m).</p>
+      <p>Reservation circles, M4 markers and survey numbers were found with OCR and then checked by hand. Not found on these sheets: Resv. 4/23 and 4/50 (4/50 is mentioned in M4/19f).</p>
+      <p class="warn">Indicative only. This is an unofficial reference copy. The published PMC Development Plan sheets prevail. Measurements are approximate.</p>
+    </section>
+  </aside>
+
+  <main id="mapwrap">
+    <div id="map"></div>
+    <div class="toolbar">
+      <label class="chk"><input type="checkbox" id="lRes" checked> Reservations</label>
+      <label class="chk"><input type="checkbox" id="lMod" checked> Modifications</label>
+      <label class="chk"><input type="checkbox" id="lSn"> Survey nos.</label>
+      <label class="chk"><input type="checkbox" id="lSeam" checked> Sheet join</label>
+      <button id="measureBtn" title="Measure distance / area (M)">📏 Measure</button>
+      <button id="homeBtn" title="Fit whole plan (H)">⤢ Fit</button>
+    </div>
+    <div id="measureBox" hidden>
+      <div><b>Measure</b> – click points, double-click or Esc to finish</div>
+      <div>Length: <span id="mLen">0</span> m</div>
+      <div>Area (closed): <span id="mArea">–</span></div>
+      <button id="mClear" class="link">Clear</button>
+    </div>
+    <div id="coords"></div>
+  </main>
+</div>
+
+<div id="lightbox" hidden>
+  <div class="lb-bar"><span id="lbTitle"></span><span><button id="lbZoom">Zoom 1:1</button><button id="lbClose">✕</button></span></div>
+  <div class="lb-body"><img id="lbImg" alt=""></div>
+</div>
+
+<script src="lib/leaflet.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
